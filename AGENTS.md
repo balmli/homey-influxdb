@@ -209,6 +209,7 @@ Measurements are written in InfluxDB line protocol format:
 - Node.js 24, matching the Homey runtime (`.nvmrc` and `engines`).
 - All dependencies come from npmjs.org. Keep `resolved` URLs in `package-lock.json` pointing at `registry.npmjs.org` (no private or corporate registries).
 - GitHub Actions (`.github/workflows/validate.yml`) runs the tests and Homey `publish`-level validation on pushes to `main` and on pull requests.
+- It calls the shared workflow `homey-app.yml` in https://github.com/balmli/.github, which also audits production dependencies (`npm audit --omit=dev --audit-level=high`). Change the shared checks there, not in this repository.
 
 ## Releasing
 
