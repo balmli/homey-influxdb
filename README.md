@@ -10,6 +10,11 @@ For InfluxDB 2.x, the organization ID and token must be set.  For InfluxDB 1.x t
 
 ## Release Notes:
 
+#### 1.3.2
+
+- Fixed an issue where data writing could stop after a device was moved to a new zone
+- Maintenance update for better stability
+
 #### 1.3.1
 
 - Improved error handling
