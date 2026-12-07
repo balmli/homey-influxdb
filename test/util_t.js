@@ -29,8 +29,8 @@ describe("util", function () {
       await delay(mockHomey, 100);
       const elapsed = Date.now() - start;
 
-      // Allow some tolerance for timing (within 50ms)
-      expect(elapsed).to.be.at.least(100)
+      // Timers can fire a millisecond or two early as measured by Date.now(), so allow some slack below and up to 50ms above
+      expect(elapsed).to.be.at.least(95)
       expect(elapsed).to.be.below(150)
     });
 
@@ -67,7 +67,7 @@ describe("util", function () {
       const elapsed = Date.now() - start;
 
       // All should run in parallel, so total time should be ~50ms, not 150ms
-      expect(elapsed).to.be.at.least(50)
+      expect(elapsed).to.be.at.least(45)
       expect(elapsed).to.be.below(100)
     });
 
